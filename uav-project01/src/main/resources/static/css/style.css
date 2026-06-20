@@ -1,0 +1,56 @@
+/**
+ * 无人机信息管理系统 - 全局样式
+ */
+
+body {
+    font-family: "Microsoft YaHei", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+/* 导航栏样式优化 */
+.navbar-inverse {
+    background-color: #1a2a3a;
+    border-color: #0d1a2a;
+}
+
+.navbar-inverse .navbar-brand {
+    color: #fff;
+}
+
+/* 表格悬停效果 */
+.table-hover > tbody > tr:hover {
+    background-color: #e8f4fd !important;
+}
+
+/* 表单验证错误 */
+.has-error .form-control {
+    border-color: #d9534f;
+}
+
+/* 卡片阴影 */
+.panel {
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+}
+
+/* 按钮间距 */
+.btn + .btn {
+    margin-left: 5px;
+}
+
+/* 分页样式 */
+.pagination > .active > a,
+.pagination > .active > a:hover,
+.pagination > .active > a:focus {
+    background-color: #337ab7;
+    border-color: #337ab7;
+}
+
+/* 模态框优化 */
+.modal-lg {
+    width: 900px;
+}
+
+@media (max-width: 992px) {
+    .modal-lg {
+        width: auto;
+    }
+}

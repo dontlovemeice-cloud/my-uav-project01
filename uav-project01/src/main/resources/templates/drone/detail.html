@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="'无人机详情 - ' + ${droneInfo.droneName}">无人机详情</title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/3.3.7/css/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/3.3.7/css/bootstrap-theme.min.css}">
+    <style>
+        body { padding-top: 70px; background-color: #f5f5f5; }
+        .navbar-brand { font-weight: bold; }
+        .detail-container { background: #fff; border-radius: 4px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); padding: 25px; }
+        .detail-header { border-bottom: 2px solid #337ab7; padding-bottom: 15px; margin-bottom: 20px; }
+        .detail-header h3 { margin: 0; color: #337ab7; }
+        .detail-table td:first-child { font-weight: bold; width: 180px; background-color: #f9f9f9; }
+        .status-active { color: #5cb85c; font-weight: bold; }
+        .status-inactive { color: #d9534f; font-weight: bold; }
+        .status-maintenance { color: #f0ad4e; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-inverse navbar-fixed-top">
+    <div class="container">
+        <div class="navbar-header">
+            <a class="navbar-brand" th:href="@{/drone/list}">
+                <span class="glyphicon glyphicon-plane"></span> 无人机信息管理系统
+            </a>
+        </div>
+        <div class="navbar-right" style="padding-top: 8px;">
+            <a th:href="@{/drone/list}" class="btn btn-default btn-sm navbar-btn">
+                <span class="glyphicon glyphicon-arrow-left"></span> 返回列表
+            </a>
+            <a th:href="@{/drone/edit/{id}(id=${droneInfo.id})}" class="btn btn-primary btn-sm navbar-btn">
+                <span class="glyphicon glyphicon-edit"></span> 编辑
+            </a>
+        </div>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="detail-container">
+        <div class="detail-header">
+            <h3>
+                <span th:text="${droneInfo.droneName}">无人机名称</span>
+                <small th:text="${droneInfo.droneModel}">型号</small>
+                <span class="pull-right">
+                    <span class="label" th:classappend="${droneInfo.status == 'ACTIVE'} ? 'label-success' : (${droneInfo.status == 'INACTIVE'} ? 'label-danger' : 'label-warning')"
+                          th:text="${droneInfo.status == 'ACTIVE'} ? '启用' : (${droneInfo.status == 'INACTIVE'} ? '停用' : '维护中')">状态</span>
+                </span>
+            </h3>
+        </div>
+
+        <table class="table table-bordered detail-table">
+            <tbody>
+            <tr>
+                <td>无人机名称</td>
+                <td th:text="${droneInfo.droneName}">-</td>
+                <td>无人机型号</td>
+                <td th:text="${droneInfo.droneModel}">-</td>
+            </tr>
+            <tr>
+                <td>无人机类型</td>
+                <td th:text="${droneInfo.droneType}">-</td>
+                <td>制造商</td>
+                <td th:text="${droneInfo.manufacturer} ?: '-'">-</td>
+            </tr>
+            <tr>
+                <td>最大飞行时间</td>
+                <td th:text="${droneInfo.maxFlightTime} != null ? ${droneInfo.maxFlightTime} + ' 分钟' : '-'">-</td>
+                <td>最大航程</td>
+                <td th:text="${droneInfo.maxRange} != null ? ${droneInfo.maxRange} + ' 公里' : '-'">-</td>
+            </tr>
+            <tr>
+                <td>最大飞行高度</td>
+                <td th:text="${droneInfo.maxAltitude} != null ? ${droneInfo.maxAltitude} + ' 米' : '-'">-</td>
+                <td>最大飞行速度</td>
+                <td th:text="${droneInfo.maxSpeed} != null ? ${droneInfo.maxSpeed} + ' km/h' : '-'">-</td>
+            </tr>
+            <tr>
+                <td>最大载重</td>
+                <td th:text="${droneInfo.maxPayload} != null ? ${droneInfo.maxPayload} + ' 公斤' : '-'">-</td>
+                <td>机身重量</td>
+                <td th:text="${droneInfo.weight} != null ? ${droneInfo.weight} + ' 公斤' : '-'">-</td>
+            </tr>
+            <tr>
+                <td>翼展</td>
+                <td th:text="${droneInfo.wingspan} != null ? ${droneInfo.wingspan} + ' 米' : '-'">-</td>
+                <td>防水等级</td>
+                <td th:text="${droneInfo.waterproofLevel} ?: '-'">-</td>
+            </tr>
+            <tr>
+                <td>相机类型</td>
+                <td th:text="${droneInfo.cameraType} ?: '-'">-</td>
+                <td>相机分辨率</td>
+                <td th:text="${droneInfo.cameraResolution} ?: '-'">-</td>
+            </tr>
+            <tr>
+                <td>电池容量</td>
+                <td th:text="${droneInfo.batteryCapacity} != null ? ${droneInfo.batteryCapacity} + ' mAh' : '-'">-</td>
+                <td>控制距离</td>
+                <td th:text="${droneInfo.controlDistance} != null ? ${droneInfo.controlDistance} + ' 公里' : '-'">-</td>
+            </tr>
+            <tr>
+                <td>GPS支持</td>
+                <td>
+                    <span th:if="${droneInfo.gpsSupport == 1}" class="text-success">支持</span>
+                    <span th:if="${droneInfo.gpsSupport != 1}" class="text-muted">不支持</span>
+                </td>
+                <td>避障功能</td>
+                <td>
+                    <span th:if="${droneInfo.obstacleAvoidance == 1}" class="text-success">支持</span>
+                    <span th:if="${droneInfo.obstacleAvoidance != 1}" class="text-muted">不支持</span>
+                </td>
+            </tr>
+            <tr>
+                <td>参考价格</td>
+                <td th:text="${droneInfo.price} != null ? '¥' + ${#numbers.formatDecimal(droneInfo.price, 0, 'COMMA', 2, 'POINT')} : '-'">-</td>
+                <td>生产日期</td>
+                <td th:text="${droneInfo.productionDate} ?: '-'">-</td>
+            </tr>
+            <tr>
+                <td>图片URL</td>
+                <td colspan="3" th:text="${droneInfo.imageUrl} ?: '-'">-</td>
+            </tr>
+            <tr>
+                <td>描述</td>
+                <td colspan="3" th:text="${droneInfo.description} ?: '-'" style="white-space: pre-wrap;">-</td>
+            </tr>
+            <tr>
+                <td>创建时间</td>
+                <td th:text="${droneInfo.createTime} ?: '-'">-</td>
+                <td>更新时间</td>
+                <td th:text="${droneInfo.updateTime} ?: '-'">-</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script th:src="@{/webjars/jquery/3.6.0/jquery.min.js}"></script>
+</body>
+</html>

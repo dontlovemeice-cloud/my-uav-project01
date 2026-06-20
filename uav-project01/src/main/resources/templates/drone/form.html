@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${droneInfo.id == null} ? '新增无人机' : '编辑无人机'">无人机表单</title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/3.3.7/css/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/3.3.7/css/bootstrap-theme.min.css}">
+    <style>
+        body { padding-top: 70px; background-color: #f5f5f5; }
+        .navbar-brand { font-weight: bold; }
+        .form-container { background: #fff; border-radius: 4px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); padding: 25px; }
+        .page-header { margin-top: 0; padding-bottom: 10px; border-bottom: 2px solid #337ab7; }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-inverse navbar-fixed-top">
+    <div class="container">
+        <div class="navbar-header">
+            <a class="navbar-brand" th:href="@{/drone/list}">
+                <span class="glyphicon glyphicon-plane"></span> 无人机信息管理系统
+            </a>
+        </div>
+        <div class="navbar-right" style="padding-top: 8px;">
+            <a th:href="@{/drone/list}" class="btn btn-default btn-sm navbar-btn">
+                <span class="glyphicon glyphicon-arrow-left"></span> 返回列表
+            </a>
+        </div>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="form-container">
+        <div class="page-header">
+            <h3 th:text="${droneInfo.id == null} ? '新增无人机信息' : '编辑无人机信息'">无人机信息</h3>
+        </div>
+
+        <form id="droneForm" class="form-horizontal">
+            <input type="hidden" id="formId" th:value="${droneInfo.id}">
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label class="col-sm-4 control-label">名称 <span class="text-danger">*</span></label>
+                        <div class="col-sm-8">
+                            <input type="text" class="form-control" id="droneName" th:value="${droneInfo.droneName}" required maxlength="100">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label class="col-sm-4 control-label">型号 <span class="text-danger">*</span></label>
+                        <div class="col-sm-8">
+                            <input type="text" class="form-control" id="droneModel" th:value="${droneInfo.droneModel}" required maxlength="100">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label class="col-sm-4 control-label">类型 <span class="text-danger">*</span></label>
+                        <div class="col-sm-8">
+                            <select class="form-control" id="droneType" required>
+                                <option value="">请选择</option>
+                                <option value="多旋翼" th:selected="${droneInfo.droneType == '多旋翼'}">多旋翼</option>
+                                <option value="固定翼" th:selected="${droneInfo.droneType == '固定翼'}">固定翼</option>
+                                <option value="直升机" th:selected="${droneInfo.droneType == '直升机'}">直升机</option>
+                                <option value="垂直起降" th:selected="${droneInfo.droneType == '垂直起降'}">垂直起降</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label class="col-sm-4 control-label">制造商</label>
+                        <div class="col-sm-8">
+                            <input type="text" class="form-control" id="manufacturer" th:value="${droneInfo.manufacturer}" maxlength="100">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label class="col-sm-4 control-label">最大飞行时间(分钟)</label>
+                        <div class="col-sm-8">
+                            <input type="number" class="form-control" id="maxFlightTime" th:value="${droneInfo.maxFlightTime}" step="0.1" min="0">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label class="col-sm-4 control-label">最大航程(公里)</label>
+                        <div class="col-sm-8">
+                            <input type="number" class="form-control" id="maxRange" th:value="${droneInfo.maxRange}" step="0.1" min="0">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label class="col-sm-4 control-label">最大飞行高度(米)</label>
+                        <div class="col-sm-8">
+                            <input type="number" class="form-control" id="maxAltitude" th:value="${droneInfo.maxAltitude}" step="0.1" min="0">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label class="col-sm-4 control-label">最大速度(km/h)</label>
+                        <div class="col-sm-8">
+                            <input type="number" class="form-control" id="maxSpeed" th:value="${droneInfo.maxSpeed}" step="0.1" min="0">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label class="col-sm-4 control-label">最大载重(公斤)</label>
+                        <div class="col-sm-8">
+                            <input type="number" class="form-control" id="maxPayload" th:value="${droneInfo.maxPayload}" step="0.1" min="0">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label class="col-sm-4 control-label">机身重量(公斤)</label>
+                        <div class="col-sm-8">
+                            <input type="number" class="form-control" id="weight" th:value="${droneInfo.weight}" step="0.01" min="0">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label class="col-sm-4 control-label">翼展(米)</label>
+                        <div class="col-sm-8">
+                            <input type="number" class="form-control" id="wingspan" th:value="${droneInfo.wingspan}" step="0.01" min="0">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label class="col-sm-4 control-label">价格(元)</label>
+                        <div class="col-sm-8">
+                            <input type="number" class="form-control" id="price" th:value="${droneInfo.price}" step="0.01" min="0">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label class="col-sm-4 control-label">相机类型</label>
+                        <div class="col-sm-8">
+                            <input type="text" class="form-control" id="cameraType" th:value="${droneInfo.cameraType}" maxlength="100">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label class="col-sm-4 control-label">相机分辨率</label>
+                        <div class="col-sm-8">
+                            <input type="text" class="form-control" id="cameraResolution" th:value="${droneInfo.cameraResolution}" maxlength="50">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label class="col-sm-4 control-label">电池容量(mAh)</label>
+                        <div class="col-sm-8">
+                            <input type="number" class="form-control" id="batteryCapacity" th:value="${droneInfo.batteryCapacity}" step="0.1" min="0">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label class="col-sm-4 control-label">控制距离(公里)</label>
+                        <div class="col-sm-8">
+                            <input type="number" class="form-control" id="controlDistance" th:value="${droneInfo.controlDistance}" step="0.1" min="0">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label class="col-sm-4 control-label">防水等级</label>
+                        <div class="col-sm-8">
+                            <input type="text" class="form-control" id="waterproofLevel" th:value="${droneInfo.waterproofLevel}" maxlength="20">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label class="col-sm-4 control-label">生产日期</label>
+                        <div class="col-sm-8">
+                            <input type="date" class="form-control" id="productionDate" th:value="${droneInfo.productionDate}">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label class="col-sm-4 control-label">GPS支持</label>
+                        <div class="col-sm-8">
+                            <select class="form-control" id="gpsSupport">
+                                <option value="1" th:selected="${droneInfo.gpsSupport == null or droneInfo.gpsSupport == 1}">支持</option>
+                                <option value="0" th:selected="${droneInfo.gpsSupport == 0}">不支持</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label class="col-sm-4 control-label">避障功能</label>
+                        <div class="col-sm-8">
+                            <select class="form-control" id="obstacleAvoidance">
+                                <option value="1" th:selected="${droneInfo.obstacleAvoidance == 1}">支持</option>
+                                <option value="0" th:selected="${droneInfo.obstacleAvoidance == null or droneInfo.obstacleAvoidance == 0}">不支持</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label class="col-sm-4 control-label">状态</label>
+                        <div class="col-sm-8">
+                            <select class="form-control" id="status">
+                                <option value="ACTIVE" th:selected="${droneInfo.status == 'ACTIVE'}">启用</option>
+                                <option value="INACTIVE" th:selected="${droneInfo.status == 'INACTIVE'}">停用</option>
+                                <option value="MAINTENANCE" th:selected="${droneInfo.status == 'MAINTENANCE'}">维护中</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label class="col-sm-4 control-label">图片URL</label>
+                        <div class="col-sm-8">
+                            <input type="text" class="form-control" id="imageUrl" th:value="${droneInfo.imageUrl}" maxlength="255">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="col-sm-2 control-label">描述</label>
+                <div class="col-sm-10">
+                    <textarea class="form-control" id="description" rows="4" maxlength="2000" th:text="${droneInfo.description}"></textarea>
+                </div>
+            </div>
+
+            <hr>
+            <div class="form-group">
+                <div class="col-sm-offset-2 col-sm-10">
+                    <button type="button" class="btn btn-primary btn-lg" onclick="saveDrone()">
+                        <span class="glyphicon glyphicon-ok"></span> 保存
+                    </button>
+                    <a th:href="@{/drone/list}" class="btn btn-default btn-lg">
+                        <span class="glyphicon glyphicon-remove"></span> 取消
+                    </a>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script th:src="@{/webjars/jquery/3.6.0/jquery.min.js}"></script>
+<script th:inline="javascript">
+    function saveDrone() {
+        var data = {
+            id: $('#formId').val() || null,
+            droneName: $('#droneName').val(),
+            droneModel: $('#droneModel').val(),
+            droneType: $('#droneType').val(),
+            maxFlightTime: $('#maxFlightTime').val() || null,
+            maxRange: $('#maxRange').val() || null,
+            maxAltitude: $('#maxAltitude').val() || null,
+            maxSpeed: $('#maxSpeed').val() || null,
+            maxPayload: $('#maxPayload').val() || null,
+            weight: $('#weight').val() || null,
+            wingspan: $('#wingspan').val() || null,
+            cameraType: $('#cameraType').val() || null,
+            cameraResolution: $('#cameraResolution').val() || null,
+            batteryCapacity: $('#batteryCapacity').val() || null,
+            controlDistance: $('#controlDistance').val() || null,
+            gpsSupport: parseInt($('#gpsSupport').val()),
+            obstacleAvoidance: parseInt($('#obstacleAvoidance').val()),
+            waterproofLevel: $('#waterproofLevel').val() || null,
+            manufacturer: $('#manufacturer').val() || null,
+            productionDate: $('#productionDate').val() || null,
+            price: $('#price').val() || null,
+            description: $('#description').val() || null,
+            imageUrl: $('#imageUrl').val() || null,
+            status: $('#status').val()
+        };
+
+        if (!data.droneName || !data.droneModel || !data.droneType) {
+            alert('名称、型号和类型为必填项！');
+            return;
+        }
+
+        // 转换空字符串ID为null
+        if (data.id === '') data.id = null;
+
+        $.ajax({
+            url: '[[@{/drone/api/save}]]',
+            type: 'POST',
+            contentType: 'application/json',
+            data: JSON.stringify(data),
+            success: function(res) {
+                if (res.code === 0) {
+                    alert(res.msg);
+                    window.location.href = '[[@{/drone/list}]]';
+                } else {
+                    alert(res.msg);
+                }
+            },
+            error: function() {
+                alert('保存失败，请重试');
+            }
+        });
+    }
+</script>
+</body>
+</html>

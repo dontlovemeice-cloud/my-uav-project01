@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.drone.dao.DroneInfoDao">
+
+    <resultMap id="BaseResultMap" type="com.drone.entity.DroneInfo">
+        <id column="id" property="id"/>
+        <result column="drone_name" property="droneName"/>
+        <result column="drone_model" property="droneModel"/>
+        <result column="drone_type" property="droneType"/>
+        <result column="max_flight_time" property="maxFlightTime"/>
+        <result column="max_range" property="maxRange"/>
+        <result column="max_altitude" property="maxAltitude"/>
+        <result column="max_speed" property="maxSpeed"/>
+        <result column="max_payload" property="maxPayload"/>
+        <result column="weight" property="weight"/>
+        <result column="wingspan" property="wingspan"/>
+        <result column="camera_type" property="cameraType"/>
+        <result column="camera_resolution" property="cameraResolution"/>
+        <result column="battery_capacity" property="batteryCapacity"/>
+        <result column="control_distance" property="controlDistance"/>
+        <result column="gps_support" property="gpsSupport"/>
+        <result column="obstacle_avoidance" property="obstacleAvoidance"/>
+        <result column="waterproof_level" property="waterproofLevel"/>
+        <result column="manufacturer" property="manufacturer"/>
+        <result column="production_date" property="productionDate"/>
+        <result column="price" property="price"/>
+        <result column="description" property="description"/>
+        <result column="image_url" property="imageUrl"/>
+        <result column="status" property="status"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, drone_name, drone_model, drone_type, max_flight_time, max_range,
+        max_altitude, max_speed, max_payload, weight, wingspan, camera_type,
+        camera_resolution, battery_capacity, control_distance, gps_support,
+        obstacle_avoidance, waterproof_level, manufacturer, production_date,
+        price, description, image_url, status, create_time, update_time
+    </sql>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM drone_info
+        WHERE id = #{id}
+    </select>
+
+    <select id="selectList" resultMap="BaseResultMap" parameterType="com.drone.dao.model.DroneQueryParam">
+        SELECT <include refid="Base_Column_List"/>
+        FROM drone_info
+        <where>
+            <if test="keyword != null and keyword != ''">
+                AND (drone_name LIKE CONCAT('%', #{keyword}, '%')
+                OR drone_model LIKE CONCAT('%', #{keyword}, '%')
+                OR manufacturer LIKE CONCAT('%', #{keyword}, '%'))
+            </if>
+            <if test="droneType != null and droneType != ''">
+                AND drone_type = #{droneType}
+            </if>
+            <if test="manufacturer != null and manufacturer != ''">
+                AND manufacturer = #{manufacturer}
+            </if>
+            <if test="status != null and status != ''">
+                AND status = #{status}
+            </if>
+        </where>
+        <if test="orderBy != null and orderBy != ''">
+            ORDER BY ${orderBy}
+            <if test="orderDirection != null and orderDirection != ''">
+                ${orderDirection}
+            </if>
+        </if>
+        <if test="limit != null and limit > 0">
+            <if test="offset != null">
+                LIMIT #{offset}, #{limit}
+            </if>
+            <if test="offset == null">
+                LIMIT #{limit}
+            </if>
+        </if>
+    </select>
+
+    <select id="countList" resultType="int" parameterType="com.drone.dao.model.DroneQueryParam">
+        SELECT COUNT(*)
+        FROM drone_info
+        <where>
+            <if test="keyword != null and keyword != ''">
+                AND (drone_name LIKE CONCAT('%', #{keyword}, '%')
+                OR drone_model LIKE CONCAT('%', #{keyword}, '%')
+                OR manufacturer LIKE CONCAT('%', #{keyword}, '%'))
+            </if>
+            <if test="droneType != null and droneType != ''">
+                AND drone_type = #{droneType}
+            </if>
+            <if test="manufacturer != null and manufacturer != ''">
+                AND manufacturer = #{manufacturer}
+            </if>
+            <if test="status != null and status != ''">
+                AND status = #{status}
+            </if>
+        </where>
+    </select>
+
+    <select id="selectAll" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM drone_info
+        ORDER BY create_time DESC
+    </select>
+
+    <insert id="insert" parameterType="com.drone.entity.DroneInfo" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO drone_info (
+            drone_name, drone_model, drone_type, max_flight_time, max_range,
+            max_altitude, max_speed, max_payload, weight, wingspan, camera_type,
+            camera_resolution, battery_capacity, control_distance, gps_support,
+            obstacle_avoidance, waterproof_level, manufacturer, production_date,
+            price, description, image_url, status
+        ) VALUES (
+            #{droneName}, #{droneModel}, #{droneType}, #{maxFlightTime}, #{maxRange},
+            #{maxAltitude}, #{maxSpeed}, #{maxPayload}, #{weight}, #{wingspan}, #{cameraType},
+            #{cameraResolution}, #{batteryCapacity}, #{controlDistance}, #{gpsSupport},
+            #{obstacleAvoidance}, #{waterproofLevel}, #{manufacturer}, #{productionDate},
+            #{price}, #{description}, #{imageUrl}, #{status}
+        )
+    </insert>
+
+    <update id="update" parameterType="com.drone.entity.DroneInfo">
+        UPDATE drone_info
+        <set>
+            <if test="droneName != null">drone_name = #{droneName},</if>
+            <if test="droneModel != null">drone_model = #{droneModel},</if>
+            <if test="droneType != null">drone_type = #{droneType},</if>
+            <if test="maxFlightTime != null">max_flight_time = #{maxFlightTime},</if>
+            <if test="maxRange != null">max_range = #{maxRange},</if>
+            <if test="maxAltitude != null">max_altitude = #{maxAltitude},</if>
+            <if test="maxSpeed != null">max_speed = #{maxSpeed},</if>
+            <if test="maxPayload != null">max_payload = #{maxPayload},</if>
+            <if test="weight != null">weight = #{weight},</if>
+            <if test="wingspan != null">wingspan = #{wingspan},</if>
+            <if test="cameraType != null">camera_type = #{cameraType},</if>
+            <if test="cameraResolution != null">camera_resolution = #{cameraResolution},</if>
+            <if test="batteryCapacity != null">battery_capacity = #{batteryCapacity},</if>
+            <if test="controlDistance != null">control_distance = #{controlDistance},</if>
+            <if test="gpsSupport != null">gps_support = #{gpsSupport},</if>
+            <if test="obstacleAvoidance != null">obstacle_avoidance = #{obstacleAvoidance},</if>
+            <if test="waterproofLevel != null">waterproof_level = #{waterproofLevel},</if>
+            <if test="manufacturer != null">manufacturer = #{manufacturer},</if>
+            <if test="productionDate != null">production_date = #{productionDate},</if>
+            <if test="price != null">price = #{price},</if>
+            <if test="description != null">description = #{description},</if>
+            <if test="imageUrl != null">image_url = #{imageUrl},</if>
+            <if test="status != null">status = #{status},</if>
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM drone_info WHERE id = #{id}
+    </delete>
+
+    <delete id="deleteByIds">
+        DELETE FROM drone_info WHERE id IN
+        <foreach collection="ids" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <select id="selectByName" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM drone_info
+        WHERE drone_name LIKE #{droneName}
+    </select>
+
+    <select id="selectByType" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM drone_info
+        WHERE drone_type = #{droneType}
+    </select>
+
+    <select id="selectByManufacturer" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM drone_info
+        WHERE manufacturer = #{manufacturer}
+    </select>
+
+</mapper>
